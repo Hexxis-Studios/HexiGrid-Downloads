@@ -1,0 +1,26 @@
+name: Alpha feedback
+description: Report a problem or suggest an improvement for HexiGrid.
+title: ""
+body:
+  - type: markdown
+    attributes:
+      value: "Keep passwords, tokens, backups, private chats, and personal details out of public reports."
+  - type: input
+    id: versions
+    attributes:
+      label: HexiGrid and Windows versions
+      placeholder: "HexiGrid v0.1.0 on Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What happened or what could work better?
+      description: Include the steps you took, what you expected, and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Error or redacted screenshot
+      description: Share only details you are comfortable making public.
