@@ -1,6 +1,6 @@
 name: Alpha feedback
 description: Report a problem or suggest an improvement for HexiGrid.
-title: ""
+title: "[Alpha feedback] "
 body:
   - type: markdown
     attributes:
