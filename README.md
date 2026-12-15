@@ -2,7 +2,7 @@
 
 HexiGrid is a Windows app where you can chat with AI agents, give them work, and keep the results together on your PC. Bring an agent you already know, create one with a model you choose, or put both in the same conversation.
 
-[**Download HexiGrid 0.1.8 Alpha for Windows x64**](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.1.8/HexiGrid-Setup-0.1.8-x64.exe) · [Install or update](#install-or-update)
+[**Download HexiGrid 0.1.9 Alpha for Windows x64**](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.1.9/HexiGrid-Setup-0.1.9-x64.exe) · [Install or update](#install-or-update)
 
 For example, tell one agent about a story idea. Ask a second to check the timeline. Keep the character notes in memory, save the artwork, and open an interactive version of the story in **Dimensions**. You can also just chat.
 
@@ -43,6 +43,6 @@ The Windows alpha installer is unsigned. Windows may show an unknown publisher w
 
 The experimental HexOS virtual machine and ISO are excluded. Open **Work → HexOS Browser** to use the built-in browser directly in HexiGrid.
 
-[What changed in 0.1.8](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.1.8) · [Checksums](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.1.8/SHA256SUMS.txt) · [Report an issue](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues)
+[What changed in 0.1.9](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.1.9) · [Checksums](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.1.9/SHA256SUMS.txt) · [Report an issue](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues)
 
 This repository hosts downloads and feedback. The application source is private.
