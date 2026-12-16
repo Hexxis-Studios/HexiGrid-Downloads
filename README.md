@@ -1,8 +1,8 @@
 # HexiGrid
 
-HexiGrid is a Windows app where you can chat with AI agents, give them work, and keep the results together on your PC. Bring an agent you already know, create one with a model you choose, or put both in the same conversation.
+HexiGrid is a local-first app where you can chat with AI agents, give them work, and keep the results together on your device. Bring an agent you already know, create one with a model you choose, or put both in the same conversation.
 
-[**Download HexiGrid 0.2.0 Alpha for Windows x64**](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.0/HexiGrid-Setup-0.2.0-x64.exe) · [Install or update](#install-or-update)
+[**Get HexiGrid 0.2.0 Alpha**](#choose-your-download) · [What changed](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.0)
 
 For example, tell one agent about a story idea. Ask a second to check the timeline. Keep the character notes in memory, save the artwork, and open an interactive version of the story in **Dimensions**. You can also just chat.
 
@@ -16,7 +16,7 @@ For example, tell one agent about a story idea. Ask a second to check the timeli
 
 ## What comes with an existing agent?
 
-Pairing gives your agent a way to work with you in HexiGrid while it stays in its original app. The agent needs to support the connection and be able to reach your PC. Each platform has its own setup. A provider login alone does not bring over an existing agent or past conversations.
+Pairing gives your agent a way to work with you in HexiGrid while it stays in its original app. The agent needs to support the connection and be able to reach your device. Each platform has its own setup. A provider login alone does not bring over an existing agent or past conversations.
 
 **Pairing and copying are separate.** What you see in HexiGrid depends on what the agent can access, what you allow, and what it saves. A link to a file still depends on the original service. A saved attachment is a copy you can open here.
 
@@ -34,7 +34,31 @@ Chats and saved work stay on your device by default. When you choose a cloud mod
 
 **Try this first.** Open **Agents → Chat → New chat**, choose an agent, and ask “What can we do together here with the access you have right now?” In **Configure → Help**, search for the thing you want to do next.
 
-## Install or update
+## Choose your download
+
+| Device | 0.2.0 Alpha | First step |
+| --- | --- | --- |
+| Windows x64 | [Windows Setup](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.0/HexiGrid-Setup-0.2.0-x64.exe) | Run Setup or use the in-app updater. |
+| Android phone or tablet | [Signed APK](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.0/HexiGrid-0.2.0-Android.apk) | Open the APK on a 64-bit device running Android 7 or later. Use a current Android System WebView. |
+| Ubuntu or Debian x64 | [Debian package](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.0/HexiGrid-0.2.0-amd64.deb) | Open the .deb in your software installer. |
+| Other Linux x64 | [AppImage](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.0/HexiGrid-0.2.0-x86_64.AppImage) | Mark it executable and open it. Requires FUSE 2 and working user namespaces. |
+| Chromebook with Linux support | [Linux .deb](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.0/HexiGrid-0.2.0-amd64.deb) | Set up the [Linux environment](https://support.google.com/chromebook/answer/9145439?hl=en). If `dpkg --print-architecture` reports `amd64`, open the .deb in Files. |
+| Apple silicon Mac | [Apple silicon DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.0/HexiGrid-0.2.0-macOS-arm64.dmg) | Open the disk image and drag HexiGrid into Applications. |
+| Intel Mac | [Intel DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.0/HexiGrid-0.2.0-macOS-x64.dmg) | Open the disk image and drag HexiGrid into Applications. |
+
+[SHA-256 checksums for all downloads](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.0/HexiGrid-0.2.0-Platforms-SHA256SUMS.txt)
+
+### Playtest notes
+
+- **Each device starts with its own local workspace.** Installing the app does not automatically copy agents, chats or projects from another device. Start with a test workspace and back up existing work before updating.
+- **Android** supports local setup and an encrypted workspace. Google sign-in and Drive are unavailable in this APK. The built-in phone tunnel needs ARM64. Some desktop tools are unavailable.
+- **Chromebook** uses the Linux build on compatible Intel and AMD devices. This is experimental and has not been verified on ChromeOS hardware. Managed devices may have Linux disabled.
+- **Linux** users on Ubuntu should prefer the .deb. If the AppImage cannot start its sandbox, use the .deb on a supported distribution and keep your security settings enabled.
+- **Mac** builds use ad hoc signatures and lack Apple notarization. [macOS may block opening them](https://support.apple.com/en-us/102445). Please report any warning you encounter. The Intel build uses ONNX Runtime 1.23.2 for local embeddings.
+
+**A useful first test** is to create a local workspace, open Chat, explore Agents, then quit and reopen HexiGrid. [Report a problem](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues) with your device, OS version, package and the step that failed. Leave out personal conversations, credentials and pairing codes.
+
+## Install or update on Windows
 
 - **Already using HexiGrid?** Back up your workspace. Open **Configure → Settings → Updates**, select **Check for updates**, then **Update and restart**.
 - **First install or no update button?** Download and run the Setup file above. If HexiGrid is already running, quit it from the notification area first. You can install over the existing copy.
@@ -43,6 +67,6 @@ The Windows alpha installer is unsigned. Windows may show an unknown publisher w
 
 The experimental HexOS virtual machine and ISO are excluded. Open **Work → HexOS Browser** to use the built-in browser directly in HexiGrid.
 
-[What changed in 0.2.0](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.0) · [Checksums](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.0/SHA256SUMS.txt) · [Report an issue](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues)
+[What changed in 0.2.0](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.0) · [Windows checksums](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.0/SHA256SUMS.txt) · [Report an issue](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues)
 
 This repository hosts downloads and feedback. The application source is private.
