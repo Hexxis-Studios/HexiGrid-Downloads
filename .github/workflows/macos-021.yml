@@ -30,15 +30,10 @@ jobs:
           dotnet-version: 9.0.x
       - name: Verify published app and replace platform runtimes
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SETUP_ASSET: '889681235'
         run: |
           set -euo pipefail
-          [[ "$SETUP_ASSET" =~ ^[1-9][0-9]*$ ]]
           df -h .
-          # Supply the exact approved installer via an immutable GitHub release asset ID.
-          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$SETUP_ASSET" > setup.exe
+          curl -fsSL --retry 2 -o setup.exe https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.1/HexiGrid-Setup-0.2.1-x64.exe
           echo '5eaebabe3565056ab089177cbb7135e7b93239a460f03da98ddd6814731011fd  setup.exe' | shasum -a 256 -c -
           # Extract only the verified embedded 7z payload, never run Windows code.
           python3 - <<'PY'
