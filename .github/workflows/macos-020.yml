@@ -11,9 +11,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
-            arch: arm64
-            sha: a1a54f46a750d2523d628d924aab61758a51c9dad3e0238beb14141be9615dd3
           - os: macos-15-intel
             arch: x64
             sha: f2879eb810e25993a0578e5d878930266fd2eafcffe9f2839b3d8db354d4879e
@@ -41,8 +38,11 @@ jobs:
               f.seek(230650)
               out.write(f.read(326662322))
           PY
-          if ! command -v 7zz >/dev/null; then brew install sevenzip; fi
-          7zz x app.7z 'resources/app.asar' 'resources/hexos-browser/*' 'resources/engine/*' '-xr!node_modules' '-xr!native-host' >/dev/null
+          curl -fsSL --retry 2 https://registry.npmjs.org/7zip-bin/-/7zip-bin-5.2.0.tgz -o seven.tgz
+          test "$(openssl dgst -sha512 -binary seven.tgz | openssl base64 -A)" = "ukTPVhqG4jNzMro2qA9HSCSSVJN3aN7tlb+hfqYCt3ER0yWroeA2VR38MNrOHLQ/cVj+DaIMad0kFCtWWowh/A=="
+          tar xzf seven.tgz package/mac/x64/7za
+          chmod +x package/mac/x64/7za
+          package/mac/x64/7za x app.7z 'resources/app.asar' 'resources/hexos-browser/*' 'resources/engine/*' '-xr!node_modules' '-xr!native-host' >/dev/null
           test -f resources/engine/server.mjs
           test ! -e resources/engine/node_modules
           curl -fsSL --retry 2 -o node.tgz "https://nodejs.org/dist/v24.14.0/node-v24.14.0-darwin-$ARCH.tar.gz"
@@ -56,6 +56,21 @@ jobs:
           cp resources/engine/package*.json tools/
           (cd tools && npm ci --ignore-scripts --no-audit --no-fund)
           (cd resources/engine && npm ci --omit=dev --ignore-scripts --no-audit --no-fund)
+          # Microsoft's MIT-licensed ONNX Runtime 1.30.0 package ships no Intel Mac binding.
+          # Keep the web runtime unchanged and install the native Intel pair from verified archives.
+          fetch_ort() {
+            local target="$1" name="$2" hash="$3"
+            curl -fsSL --retry 2 "https://registry.npmjs.org/$name/-/$name-1.23.2.tgz" -o "$name.tgz"
+            test "$(openssl dgst -sha512 -binary "$name.tgz" | openssl base64 -A)" = "$hash"
+            mkdir -p "$target"
+            tar -xzf "$name.tgz" --strip-components 1 -C "$target"
+          }
+          ort=resources/engine/node_modules/onnxruntime-node
+          mv "$ort" original-ort
+          fetch_ort "$ort" onnxruntime-node OBTsG0W8ddBVOeVVVychpVBS87A9YV5sa2hJ6lc025T97Le+J4v++PwSC4XFs1C62SWyNdof0Mh4KvnZgtt4aw==
+          fetch_ort "$ort/node_modules/onnxruntime-common" onnxruntime-common 5LFsC9Dukzp2WV6kNHYLNzp8sT6V02IubLCbzw2Xd6X5GOlr65gAX6xiJwyi2URJol/s71gaQLC5F2C25AAR2w==
+          test -f "$ort/bin/napi-v6/darwin/x64/onnxruntime_binding.node"
+          (cd resources/engine && node --input-type=module -e "await import('@huggingface/transformers')")
           dotnet publish resources/engine/integrations/call-browser/native/CallChatHost.csproj -c Release -r "osx-$ARCH" --self-contained true -o "$PWD/resources/engine/integrations/call-browser/native-host" -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -p:IncludeNativeLibrariesForSelfExtract=true -p:BaseIntermediateOutputPath="$PWD/obj/" -p:OutputPath="$PWD/bin/"
           find "$HOME/.nuget/packages/microsoft.netcore.app.runtime.osx-$ARCH" -type f \( -iname LICENSE.TXT -o -iname THIRD-PARTY-NOTICES.TXT \) -exec cp {} resources/engine/integrations/call-browser/native-host/ \;
       - name: Package native app
@@ -121,3 +136,4 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 2
+
