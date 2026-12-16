@@ -1,0 +1,123 @@
+name: HexiGrid 0.2.0 macOS playtest
+on:
+  push:
+    branches: [codex/macos-020]
+    paths: ['.github/workflows/macos-020.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            arch: arm64
+            sha: a1a54f46a750d2523d628d924aab61758a51c9dad3e0238beb14141be9615dd3
+          - os: macos-15-intel
+            arch: x64
+            sha: f2879eb810e25993a0578e5d878930266fd2eafcffe9f2839b3d8db354d4879e
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      ARCH: ${{ matrix.arch }}
+      NODE_SHA: ${{ matrix.sha }}
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+    steps:
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: 9.0.x
+      - name: Verify published app and replace platform runtimes
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h .
+          curl -fsSL --retry 2 -o setup.exe https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.0/HexiGrid-Setup-0.2.0-x64.exe
+          echo '459a257c11d834d25c7c6550bfeed51e787364c16b19c9a0d8a53bfaa1993176  setup.exe' | shasum -a 256 -c -
+          # Extract only the verified embedded 7z payload, never run Windows code.
+          python3 - <<'PY'
+          with open('setup.exe','rb') as f, open('app.7z','wb') as out:
+              f.seek(230650)
+              out.write(f.read(326662322))
+          PY
+          if ! command -v 7zz >/dev/null; then brew install sevenzip; fi
+          7zz x app.7z 'resources/app.asar' 'resources/hexos-browser/*' 'resources/engine/*' '-xr!node_modules' '-xr!native-host' >/dev/null
+          test -f resources/engine/server.mjs
+          test ! -e resources/engine/node_modules
+          curl -fsSL --retry 2 -o node.tgz "https://nodejs.org/dist/v24.14.0/node-v24.14.0-darwin-$ARCH.tar.gz"
+          echo "$NODE_SHA  node.tgz" | shasum -a 256 -c -
+          mkdir node-dist
+          tar -xzf node.tgz -C node-dist --strip-components 1
+          echo "$PWD/node-dist/bin" >> "$GITHUB_PATH"
+          export PATH="$PWD/node-dist/bin:$PATH"
+          test "$(node -p process.arch)" = "$ARCH"
+          mkdir tools
+          cp resources/engine/package*.json tools/
+          (cd tools && npm ci --ignore-scripts --no-audit --no-fund)
+          (cd resources/engine && npm ci --omit=dev --ignore-scripts --no-audit --no-fund)
+          dotnet publish resources/engine/integrations/call-browser/native/CallChatHost.csproj -c Release -r "osx-$ARCH" --self-contained true -o "$PWD/resources/engine/integrations/call-browser/native-host" -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -p:IncludeNativeLibrariesForSelfExtract=true -p:BaseIntermediateOutputPath="$PWD/obj/" -p:OutputPath="$PWD/bin/"
+          find "$HOME/.nuget/packages/microsoft.netcore.app.runtime.osx-$ARCH" -type f \( -iname LICENSE.TXT -o -iname THIRD-PARTY-NOTICES.TXT \) -exec cp {} resources/engine/integrations/call-browser/native-host/ \;
+      - name: Package native app
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'JS'
+          const path=require('node:path'),fs=require('node:fs');
+          const {build,Platform,Arch}=require('./tools/node_modules/electron-builder');
+          const asar=require('./tools/node_modules/@electron/asar');
+          asar.extractAll('resources/app.asar','shell');
+          const pkg=require('./shell/package.json');
+          if(pkg.version!=='0.2.0'||!pkg.hexigridAgentDriveClientId||!pkg.hexigridGoogleNativeClientValue)throw Error('Missing public desktop registration or wrong package');
+          const abs=p=>path.resolve(p);
+          build({projectDir:abs('shell'),targets:Platform.MAC.createTarget(['dir'],Arch[process.arch]),publish:'never',config:{
+            appId:'Hexxis.Studios.HexiGrid',productName:'HexiGrid',electronVersion:'44.9.1',npmRebuild:false,asar:true,
+            directories:{output:abs('out')},mac:{identity:null,icon:abs('resources/engine/public/icon-512.png'),extendInfo:{NSMicrophoneUsageDescription:'Use the microphone for voice and calls you start.',NSCameraUsageDescription:'Use the camera for video calls you start.'}},
+            extraResources:[{from:abs('resources/engine'),to:'engine',filter:['**/*','!**/__pycache__/**','!**/*.pyc','!**/*.pdb']},
+              {from:abs('resources/engine/node_modules'),to:'engine/node_modules',filter:['**/*']},
+              {from:abs('resources/hexos-browser'),to:'hexos-browser'},
+              {from:abs('node-dist'),to:'runtime',filter:['bin/node','LICENSE']}]
+          }}).catch(e=>{console.error(e.message);process.exitCode=1});
+          JS
+          mkdir image
+          mv out/mac*/HexiGrid.app image/
+          ln -s /Applications image/Applications
+          app="$PWD/image/HexiGrid.app"
+          res="$app/Contents/Resources"
+          test -x "$res/engine/integrations/call-browser/native-host/HexiGridCallChatHost"
+          (cd "$res/engine" && "$res/runtime/bin/node" --input-type=module -e "await import('./lib/mcp-http-response.mjs');await import('./lib/dot-stable-relay.mjs');await import('ws');await import('ssh2');await import('@huggingface/transformers')")
+          codesign --force --sign - "$res/engine/integrations/call-browser/native-host/HexiGridCallChatHost"
+          codesign --force --deep --sign - "$app"
+          codesign --verify --deep --strict "$app"
+          hdiutil create -quiet -volname HexiGrid -srcfolder image -format UDZO "HexiGrid-0.2.0-macOS-$ARCH.dmg"
+      - name: Mount and launch with an empty isolated workspace
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir mounted
+          hdiutil attach -readonly -nobrowse -mountpoint "$PWD/mounted" "HexiGrid-0.2.0-macOS-$ARCH.dmg"
+          app="$PWD/mounted/HexiGrid.app"
+          codesign --verify --deep --strict "$app"
+          export HEXIGRID_ELECTRON_USER_DATA_DIR="$RUNNER_TEMP/qa"
+          "$app/Contents/MacOS/HexiGrid" > "$RUNNER_TEMP/launch.log" 2>&1 &
+          pid=$!
+          echo "HexiGrid smoke PID $pid"
+          trap 'kill "$pid" 2>/dev/null || true; wait "$pid" || true; hdiutil detach "$PWD/mounted" || true' EXIT
+          for i in {1..60}; do
+            kill -0 "$pid"
+            if curl -fs http://127.0.0.1:4320/api/system/identity -o identity.json; then break; fi
+            sleep 1
+          done
+          node -e "const i=require('./identity.json');if(i.product!=='hexigrid'||i.version!=='0.2.0'||i.sourceDigest!=='4ba078cb1e2b7530ae3821d6aa8df43bc305ac83c1a90a63206af747042c6a1a')throw Error('Unexpected engine'); console.log(i.version,i.sourceDigest)"
+          curl -fsS http://127.0.0.1:4320/ -o screen.html
+          grep -qi hexigrid screen.html
+          test -s "$HEXIGRID_ELECTRON_USER_DATA_DIR/workspace/desktop-engine-port"
+          kill -0 "$pid"
+          shasum -a 256 *.dmg
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: macOS-${{ matrix.arch }}
+          path: '*.dmg'
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
