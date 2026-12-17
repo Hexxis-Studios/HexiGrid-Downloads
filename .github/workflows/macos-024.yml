@@ -34,7 +34,7 @@ jobs:
           set -euo pipefail
           df -h .
           curl -fsSL --retry 2 -o setup.exe https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-Setup-0.2.4-x64.exe
-          echo '67e32261cc6ba9be25f7513190fc005def34ed38b51bff9224bc3cd72d82df0d  setup.exe' | shasum -a 256 -c -
+          echo 'ee9126630abb5ab09be35cd38619c99a299663818b0fe11206174131d0c5a00b  setup.exe' | shasum -a 256 -c -
           # Extract only the verified embedded 7z payload, never run Windows code.
           python3 - <<'PY'
           import mmap, struct, zlib
