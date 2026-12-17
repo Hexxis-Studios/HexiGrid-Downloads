@@ -49,14 +49,17 @@ Chats and saved work stay on your device by default. When you choose a cloud mod
 | Ubuntu or Debian x64 | [Debian package](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-0.2.4-amd64.deb) | Open the .deb in your software installer. |
 | Other Linux x64 | [AppImage](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-0.2.4-x86_64.AppImage) | Mark it executable and open it. Requires FUSE 2 and working user namespaces. |
 | Chromebook with Linux support | [Linux .deb](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-0.2.4-amd64.deb) | Set up the [Linux environment](https://support.google.com/chromebook/answer/9145439?hl=en). If `dpkg --print-architecture` reports `amd64`, copy the .deb to **Linux files**. Open Terminal in your Linux home folder and run `sudo apt install ./HexiGrid-0.2.4-amd64.deb`. |
+| Apple silicon Mac | [Apple silicon DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-0.2.4-macOS-arm64.dmg) | Open the disk image and drag HexiGrid into Applications. |
+| Intel Mac | [Intel DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-0.2.4-macOS-x64.dmg) | Open the disk image and drag HexiGrid into Applications. |
 
-[SHA-256 checksums for the installers](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-0.2.4-Platforms-SHA256SUMS.txt)
+[SHA-256 checksums for all downloads](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-0.2.4-Platforms-SHA256SUMS.txt)
 
 ### Playtest notes
 
 - **Android** The built-in phone tunnel needs ARM64. A connected computer must be online for desktop tasks.
 - **Chromebook** is experimental. Quit the old app and install the new package over it in the same Linux environment. Keep your workspace and unlock with your existing passcode. Already paired? Keep your existing Link. To set up Gmail on this computer, open **Connection details → iLands chat delivery → Connect Gmail** in the agent profile. For a new pairing only, choose **Sync my Ilander → Check Tailscale**. If you see **Agent check pending**, choose **Continue to pairing**. Your Ilander checks the private address before pairing. No hosts-file change or public URL is needed.
 - **Linux** users on Ubuntu should prefer the .deb. AppImage users need the secret-tool command and an unlocked Secret Service keyring for Gmail. If the AppImage cannot start its sandbox, use the .deb on a supported distribution and keep your security settings enabled.
+- **Mac** builds use ad hoc signatures and lack Apple notarization. [macOS may block opening them](https://support.apple.com/en-us/102445). Please report any warning you encounter. The Intel build uses ONNX Runtime 1.23.2 for local embeddings.
 
 **A useful first test** is to create a local workspace, open Chat, explore Agents, then quit and reopen HexiGrid. [Report a problem](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues) with your device, OS version, package and the step that failed. Leave out personal conversations, credentials and pairing codes.
 
@@ -72,3 +75,4 @@ The experimental HexOS virtual machine and ISO are excluded. Open **Work → Hex
 [What changed in 0.2.4](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.4) · [Windows checksums](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/SHA256SUMS.txt) · [Report an issue](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues)
 
 This repository hosts downloads and feedback. The application source is private.
+
