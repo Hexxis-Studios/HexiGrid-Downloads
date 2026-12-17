@@ -2,7 +2,7 @@
 
 HexiGrid is a local-first app where you can chat with AI agents, give them work, and keep the results together on your device. Bring an agent you already know, create one with a model you choose, or put both in the same conversation.
 
-[**Get HexiGrid 0.2.3 Alpha**](#choose-your-download) · [What changed](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.3)
+[**Get HexiGrid 0.2.4 Alpha**](#choose-your-download) · [What changed](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.4)
 
 For example, tell one agent about a story idea. Ask a second to check the timeline. Keep the character notes in memory, save the artwork, and open an interactive version of the story in **Dimensions**. You can also just chat.
 
@@ -36,30 +36,27 @@ Chats and saved work stay on your device by default. When you choose a cloud mod
 
 ## Use the same workspace on your phone
 
-1. On the PC with your existing work, open **Connections → Tools & destinations → Google Drive**. Choose **Continue with Google**, allow Drive access, and let encrypted sync finish.
+1. On the PC with your existing work, open **Connections → Tools & destinations → Google Drive**. Choose **Continue with Google** and approve Drive access. Encrypted sync starts automatically unless you switched it off. Let it finish before opening the second device.
 2. On Android, choose **Continue with Google** with that same account. Select **Keep an encrypted copy on this device** for offline access. If you’re in a local workspace, use **Lock and go to sign-in** first. Local phone data stays separate.
 3. For live PC tools, keep the computer online and open **Connections → Tools & destinations → Device sharing**. Turn on **Keep this computer on as my workspace host**, open the private Tailscale link and choose **Show this PC on my devices**. On your phone, join the same private network, then select **Refresh my computers → Open**. You can use encrypted sync without keeping a PC running.
 
 ## Choose your download
 
-| Device | 0.2.3 Alpha | First step |
+| Device | 0.2.4 Alpha | First step |
 | --- | --- | --- |
-| Windows x64 | [Windows Setup](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.3/HexiGrid-Setup-0.2.3-x64.exe) | Run Setup or use the in-app updater. |
-| Android phone or tablet | [Signed APK](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.3/HexiGrid-0.2.3-Android.apk) | Open the APK on a 64-bit device running Android 7 or later. Use a current Android System WebView. |
-| Ubuntu or Debian x64 | [Debian package](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.3/HexiGrid-0.2.3-amd64.deb) | Open the .deb in your software installer. |
-| Other Linux x64 | [AppImage](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.3/HexiGrid-0.2.3-x86_64.AppImage) | Mark it executable and open it. Requires FUSE 2 and working user namespaces. |
-| Chromebook with Linux support | [Linux .deb](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.3/HexiGrid-0.2.3-amd64.deb) | Set up the [Linux environment](https://support.google.com/chromebook/answer/9145439?hl=en). If `dpkg --print-architecture` reports `amd64`, copy the .deb to **Linux files**. Open Terminal in your Linux home folder and run `sudo apt install ./HexiGrid-0.2.3-amd64.deb`. |
-| Apple silicon Mac | [Apple silicon DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.3/HexiGrid-0.2.3-macOS-arm64.dmg) | Open the disk image and drag HexiGrid into Applications. |
-| Intel Mac | [Intel DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.3/HexiGrid-0.2.3-macOS-x64.dmg) | Open the disk image and drag HexiGrid into Applications. |
+| Windows x64 | [Windows Setup](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-Setup-0.2.4-x64.exe) | Run Setup or use the in-app updater. |
+| Android phone or tablet | [Signed APK](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-0.2.4-Android.apk) | Open the APK on a 64-bit device running Android 7 or later. Use a current Android System WebView. |
+| Ubuntu or Debian x64 | [Debian package](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-0.2.4-amd64.deb) | Open the .deb in your software installer. |
+| Other Linux x64 | [AppImage](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-0.2.4-x86_64.AppImage) | Mark it executable and open it. Requires FUSE 2 and working user namespaces. |
+| Chromebook with Linux support | [Linux .deb](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-0.2.4-amd64.deb) | Set up the [Linux environment](https://support.google.com/chromebook/answer/9145439?hl=en). If `dpkg --print-architecture` reports `amd64`, copy the .deb to **Linux files**. Open Terminal in your Linux home folder and run `sudo apt install ./HexiGrid-0.2.4-amd64.deb`. |
 
-[SHA-256 checksums for all downloads](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.3/HexiGrid-0.2.3-Platforms-SHA256SUMS.txt)
+[SHA-256 checksums for the installers](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/HexiGrid-0.2.4-Platforms-SHA256SUMS.txt)
 
 ### Playtest notes
 
 - **Android** The built-in phone tunnel needs ARM64. A connected computer must be online for desktop tasks.
-- **Chromebook** is experimental. Quit the old app and install the new package over it in the same Linux environment. Keep your workspace and unlock with your existing passcode. Choose **Sync my Ilander → Check Tailscale**. If you see **Agent check pending**, choose **Continue to pairing**. Your Ilander checks the private address before pairing. No hosts-file change or public URL is needed.
-- **Linux** users on Ubuntu should prefer the .deb. If the AppImage cannot start its sandbox, use the .deb on a supported distribution and keep your security settings enabled.
-- **Mac** builds use ad hoc signatures and lack Apple notarization. [macOS may block opening them](https://support.apple.com/en-us/102445). Please report any warning you encounter. The Intel build uses ONNX Runtime 1.23.2 for local embeddings.
+- **Chromebook** is experimental. Quit the old app and install the new package over it in the same Linux environment. Keep your workspace and unlock with your existing passcode. Already paired? Keep your existing Link. To set up Gmail on this computer, open **Connection details → iLands chat delivery → Connect Gmail** in the agent profile. For a new pairing only, choose **Sync my Ilander → Check Tailscale**. If you see **Agent check pending**, choose **Continue to pairing**. Your Ilander checks the private address before pairing. No hosts-file change or public URL is needed.
+- **Linux** users on Ubuntu should prefer the .deb. AppImage users need the secret-tool command and an unlocked Secret Service keyring for Gmail. If the AppImage cannot start its sandbox, use the .deb on a supported distribution and keep your security settings enabled.
 
 **A useful first test** is to create a local workspace, open Chat, explore Agents, then quit and reopen HexiGrid. [Report a problem](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues) with your device, OS version, package and the step that failed. Leave out personal conversations, credentials and pairing codes.
 
@@ -72,7 +69,6 @@ The Windows alpha installer is unsigned. Windows may show an unknown publisher w
 
 The experimental HexOS virtual machine and ISO are excluded. Open **Work → HexOS Browser** to use the built-in browser directly in HexiGrid.
 
-[What changed in 0.2.3](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.3) · [Windows checksums](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.3/SHA256SUMS.txt) · [Report an issue](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues)
+[What changed in 0.2.4](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.4) · [Windows checksums](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.4/SHA256SUMS.txt) · [Report an issue](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues)
 
 This repository hosts downloads and feedback. The application source is private.
-
