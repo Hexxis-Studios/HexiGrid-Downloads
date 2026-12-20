@@ -2,7 +2,7 @@
 
 HexiGrid is a local-first app where you can chat with AI agents, give them work, and keep the results together on your device. Bring an agent you already know, create one with a model you choose, or put both in the same conversation.
 
-[**Get HexiGrid 0.2.5 Alpha**](#choose-your-download) · [What changed](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.5)
+[**Get HexiGrid 0.2.7 Alpha**](#choose-your-download) · [What changed](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.7)
 
 For example, tell one agent about a story idea. Ask a second to check the timeline. Keep the character notes in memory, save the artwork, and open an interactive version of the story in **Dimensions**. You can also just chat.
 
@@ -37,22 +37,22 @@ Chats and saved work stay on your device by default. When you choose a cloud mod
 ## Use the same workspace on your phone
 
 1. On the PC with your existing work, open **Connections → Tools & destinations → Google Drive**. Choose **Continue with Google** and approve Drive access. Encrypted sync starts automatically unless you switched it off. Let it finish before opening the second device.
-2. On Android, choose **Continue with Google** with that same account. Select **Keep an encrypted copy on this device** for offline access. If you’re in a local workspace, use **Lock and go to sign-in** first. Local phone data stays separate.
+2. On Android, choose **Personal** for an encrypted copy and offline access or **Shared** for a temporary session. Select **Continue with Google** and use the same account. If you’re in a local workspace, use **Lock and go to sign-in** first. Local phone data stays separate.
 3. For live PC tools, keep the computer online and open **Connections → Tools & destinations → Device sharing**. Turn on **Keep this computer on as my workspace host**, open the private Tailscale link and choose **Show this PC on my devices**. On your phone, join the same private network, then select **Refresh my computers → Open**. You can use encrypted sync without keeping a PC running.
 
 ## Choose your download
 
-| Device | 0.2.5 Alpha | First step |
+| Device | 0.2.7 Alpha | First step |
 | --- | --- | --- |
-| Windows x64 | [Windows Setup](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.5/HexiGrid-Setup-0.2.5-x64.exe) | Run Setup or use the in-app updater. |
-| Android phone or tablet | [Signed APK](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.5/HexiGrid-0.2.5-Android.apk) | Open the APK on a 64-bit device running Android 7 or later. Use a current Android System WebView. |
-| Ubuntu or Debian x64 | [Debian package](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.5/HexiGrid-0.2.5-amd64.deb) | Open the .deb in your software installer. |
-| Other Linux x64 | [AppImage](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.5/HexiGrid-0.2.5-x86_64.AppImage) | Mark it executable and open it. Requires FUSE 2 and working user namespaces. |
-| Chromebook with Linux support | [Linux .deb](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.5/HexiGrid-0.2.5-amd64.deb) | Set up the [Linux environment](https://support.google.com/chromebook/answer/9145439?hl=en). If `dpkg --print-architecture` reports `amd64`, copy the .deb to **Linux files**. Open Terminal in your Linux home folder and run `sudo apt install ./HexiGrid-0.2.5-amd64.deb`. |
-| Apple silicon Mac | [Apple silicon DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.5/HexiGrid-0.2.5-macOS-arm64.dmg) | Open the disk image and drag HexiGrid into Applications. |
-| Intel Mac | [Intel DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.5/HexiGrid-0.2.5-macOS-x64.dmg) | Open the disk image and drag HexiGrid into Applications. |
+| Windows x64 | [Windows Setup](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.7/HexiGrid-Setup-0.2.7-x64.exe) | Run Setup or use the in-app updater. |
+| Android phone or tablet | [Signed APK](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.7/HexiGrid-0.2.7-Android.apk) | Open the APK on a 64-bit device running Android 7 or later. Use a current Android System WebView. |
+| Ubuntu or Debian x64 | [Debian package](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.7/HexiGrid-0.2.7-amd64.deb) | Open the .deb in your software installer. |
+| Other Linux x64 | [AppImage](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.7/HexiGrid-0.2.7-x86_64.AppImage) | Mark it executable and open it. Requires FUSE 2 and working user namespaces. |
+| Chromebook with Linux support | [Linux .deb](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.7/HexiGrid-0.2.7-amd64.deb) | Set up the [Linux environment](https://support.google.com/chromebook/answer/9145439?hl=en). If `dpkg --print-architecture` reports `amd64`, copy the .deb to **Linux files**. Open Terminal in your Linux home folder and run `sudo apt install ./HexiGrid-0.2.7-amd64.deb`. |
+| Apple silicon Mac | [Apple silicon DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.7/HexiGrid-0.2.7-macOS-arm64.dmg) | Open the disk image and drag HexiGrid into Applications. |
+| Intel Mac | [Intel DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.7/HexiGrid-0.2.7-macOS-x64.dmg) | Open the disk image and drag HexiGrid into Applications. |
 
-[SHA-256 checksums for all downloads](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.5/HexiGrid-0.2.5-Platforms-SHA256SUMS.txt)
+[SHA-256 checksums for all downloads](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.7/HexiGrid-0.2.7-Platforms-SHA256SUMS.txt)
 
 ### Playtest notes
 
@@ -72,7 +72,7 @@ The Windows alpha installer is unsigned. Windows may show an unknown publisher w
 
 The experimental HexOS virtual machine and ISO are excluded. Open **Work → HexOS Browser** to use the built-in browser directly in HexiGrid.
 
-[What changed in 0.2.5](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.5) · [Windows checksums](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.5/SHA256SUMS.txt) · [Report an issue](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues)
+[What changed in 0.2.7](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.7) · [Windows checksums](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.7/SHA256SUMS.txt) · [Report an issue](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues)
 
 This repository hosts downloads and feedback. The application source is private.
 
