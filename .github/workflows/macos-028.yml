@@ -105,6 +105,10 @@ jobs:
         run: |
           set -euo pipefail
           export CARGO_TARGET_DIR="$RUNNER_TEMP/hexigrid-desktop-target"
+          # DeskDive's rustc-link-arg directives do not propagate into the host binary.
+          # Match upstream's weak link to keep its earlier macOS capture fallback.
+          export MACOSX_DEPLOYMENT_TARGET=11.0
+          export RUSTFLAGS="-C link-arg=-fapple-link-rtlib -C link-arg=-Wl,-weak_framework,ScreenCaptureKit"
           (cd resources/engine && node scripts/build-deskdive.mjs)
       - name: Package native app
         shell: bash
