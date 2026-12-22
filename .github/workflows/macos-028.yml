@@ -28,12 +28,16 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
         with:
           dotnet-version: 9.0.x
+      - name: Download verified candidate
+        shell: bash
+        env:
+          SETUP_DOWNLOAD: ${{ secrets.HG028_INSTALLER_DOWNLOAD }}
+        run: curl -fsSL --retry 2 --proto '=https' -o setup.exe "$SETUP_DOWNLOAD"
       - name: Verify release candidate and replace platform runtimes
         shell: bash
         run: |
           set -euo pipefail
           df -h .
-          curl -fsSL --retry 2 -H "Authorization: Bearer ${{ github.token }}" -H 'Accept: application/octet-stream' -o setup.exe https://api.github.com/repos/Hexxis-Studios/HexiGrid-Downloads/releases/assets/923746792
           echo 'e1fc5f6870597408c80d253d01b37bafd28304fa83bc0e31339993ae10e9aaae  setup.exe' | shasum -a 256 -c -
           # Extract only the verified embedded 7z payload, never run Windows code.
           python3 - <<'PY'
