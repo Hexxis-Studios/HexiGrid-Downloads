@@ -2,7 +2,7 @@
 
 HexiGrid is a local-first app where you can chat with AI agents, give them work, and keep the results together on your device. Bring an agent you already know, create one with a model you choose, or put both in the same conversation.
 
-[**Get HexiGrid 0.2.8 Alpha**](#choose-your-download) · [What changed](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.8)
+[**Get HexiGrid 0.2.9 Alpha**](#choose-your-download) · [What changed](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.9)
 
 For example, tell one agent about a story idea. Ask a second to check the timeline. Keep the character notes in memory, save the artwork, and open an interactive version of the story in **Dimensions**. You can also just chat.
 
@@ -25,12 +25,16 @@ Pairing gives your agent a way to work with you in HexiGrid while it stays in it
 
 ## What can I do once I’m in?
 
+- **Publish to GitHub.** Open **Connections → Tools & destinations → GitHub**, choose an agent, and connect an existing repository. Use a fine-grained token with **Contents** set to **Read and write** for that repository. From Chat or Workspace, choose **Publish to GitHub**, review the selected text files and publish. Open **View commit** to see the change on the default branch.
+- **Talk in your Discord.** Create a bot for your agent in the [Discord Developer Portal](https://discord.com/developers/applications). Open **Connections → Tools & destinations → Discord**, choose an agent with a working chat model, and paste its bot token in the token field. Choose **Invite to your server**, select where to answer DMs and @mentions, then choose **Start replies**. Keep HexiGrid open and unlocked on the device running the bot. Each agent uses its own bot, and Discord conversations stay separate from private workspace chats.
 - **Talk or collaborate.** Start a private chat, invite several agents into a room, or set up a call with a supported voice.
 - **Keep continuity.** Use **Neural Map** to see and edit what each agent remembers, the skills it uses, and its goals and rules.
 - **Make something.** Work on files in **Workspace**, preview pages and apps in **Dimensions**, or browse pictures, music and video in **Media**.
 - **Put agents to work.** Assign or schedule tasks, ask another agent to review the result, and see what ran in **Dashboard → Activity**. You decide which files, tools and devices each agent can use.
 
 Chats and saved work stay on your device by default. When you choose a cloud model or a linked agent, the service receives the context it needs to respond. Its own fees and limits can apply. HexiGrid does not require a paid account.
+
+**Holiday theme.** Choose **Configure → Settings → Appearance → Christmas** for snow and sleigh bells. Motion and button sounds are optional.
 
 **Try this first.** Open **Agents → Chat → New chat**, choose an agent, and ask “What can we do together here with the access you have right now?” In **Configure → Help**, search for the thing you want to do next.
 
@@ -43,17 +47,17 @@ Chats and saved work stay on your device by default. When you choose a cloud mod
 
 ## Choose your download
 
-| Device | 0.2.8 Alpha | First step |
+| Device | 0.2.9 Alpha | First step |
 | --- | --- | --- |
-| Windows x64 | [Windows Setup](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.8/HexiGrid-Setup-0.2.8-x64.exe) | Run Setup or use the in-app updater. |
-| Android phone or tablet | [Signed APK](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.8/HexiGrid-0.2.8-Android.apk) | Install over the existing app on ARM64 or x86-64 with Android 7 or later. Use a current Android System WebView. |
-| Ubuntu or Debian x64 | [Debian package](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.8/HexiGrid-0.2.8-amd64.deb) | Open the .deb in your software installer. |
-| Other Linux x64 | [AppImage](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.8/HexiGrid-0.2.8-x86_64.AppImage) | Mark it executable and open it. Requires FUSE 2 and working user namespaces. |
-| Chromebook with Linux support | [Linux .deb](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.8/HexiGrid-0.2.8-amd64.deb) | Set up the [Linux environment](https://support.google.com/chromebook/answer/9145439?hl=en). If `dpkg --print-architecture` reports `amd64`, copy the .deb to **Linux files**. Open Terminal in your Linux home folder and run `sudo apt install ./HexiGrid-0.2.8-amd64.deb`. |
-| Apple silicon Mac | [Apple silicon DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.8/HexiGrid-0.2.8-macOS-arm64.dmg) | Open the disk image and drag HexiGrid into Applications. |
-| Intel Mac | [Intel DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.8/HexiGrid-0.2.8-macOS-x64.dmg) | Open the disk image and drag HexiGrid into Applications. |
+| Windows x64 | [Windows Setup](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.9/HexiGrid-Setup-0.2.9-x64.exe) | Run Setup or use the in-app updater. |
+| Android phone or tablet | [Signed APK](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.9/HexiGrid-0.2.9-Android.apk) | Install over the existing app on ARM64 or x86-64 with Android 7 or later. Use a current Android System WebView. |
+| Ubuntu or Debian x64 | [Debian package](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.9/HexiGrid-0.2.9-amd64.deb) | Open the .deb in your software installer. |
+| Other Linux x64 | [AppImage](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.9/HexiGrid-0.2.9-x86_64.AppImage) | Mark it executable and open it. Requires FUSE 2 and working user namespaces. |
+| Chromebook with Linux support | [Linux .deb](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.9/HexiGrid-0.2.9-amd64.deb) | Set up the [Linux environment](https://support.google.com/chromebook/answer/9145439?hl=en). If `dpkg --print-architecture` reports `amd64`, copy the .deb to **Linux files**. Open Terminal in your Linux home folder and run `sudo apt install ./HexiGrid-0.2.9-amd64.deb`. |
+| Apple silicon Mac | [Apple silicon DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.9/HexiGrid-0.2.9-macOS-arm64.dmg) | Open the disk image and drag HexiGrid into Applications. |
+| Intel Mac | [Intel DMG](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.9/HexiGrid-0.2.9-macOS-x64.dmg) | Open the disk image and drag HexiGrid into Applications. |
 
-[SHA-256 checksums for all downloads](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.8/HexiGrid-0.2.8-Platforms-SHA256SUMS.txt)
+[SHA-256 checksums for all downloads](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.9/HexiGrid-0.2.9-Platforms-SHA256SUMS.txt)
 
 ### Playtest notes
 
@@ -73,7 +77,7 @@ The Windows alpha installer is unsigned. Windows may show an unknown publisher w
 
 The experimental HexOS virtual machine and ISO are excluded. Open **Work → HexOS Browser** to use the built-in browser directly in HexiGrid.
 
-[What changed in 0.2.8](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.8) · [Windows checksums](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.8/SHA256SUMS.txt) · [Report an issue](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues)
+[What changed in 0.2.9](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/tag/v0.2.9) · [Windows checksums](https://github.com/Hexxis-Studios/HexiGrid-Downloads/releases/download/v0.2.9/SHA256SUMS.txt) · [Report an issue](https://github.com/Hexxis-Studios/HexiGrid-Downloads/issues)
 
 [Read the source](https://github.com/Hexxis-Studios/HexiGrid) · [License](https://github.com/Hexxis-Studios/HexiGrid/blob/main/LICENSE.md) · [Source-use policy](https://github.com/Hexxis-Studios/HexiGrid/blob/main/AI-POLICY.md)
 
